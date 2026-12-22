@@ -1,2 +1,4 @@
-import Piracional.Dizima
-import Piracional.Pi
+module
+
+public import Piracional.Dizima
+public import Piracional.Pi

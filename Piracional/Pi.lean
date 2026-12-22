@@ -1,6 +1,9 @@
-import Piracional.Dizima
-import Mathlib.Analysis.Real.Pi.Irrational
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Piracional.Dizima
+public import Mathlib.Analysis.Real.Pi.Irrational
+public import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Algebra.Order.Floor.Semifield
 
 /-!
 # π não é dízima periódica, e o que as casas decimais conseguem (ou não) mostrar
@@ -10,6 +13,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 * `casas_nao_decidem`: a parte certa da intuição. Olhar um número finito de casas nunca basta
   para saber se um número é dízima. Por isso a prova não pode vir de olhar casas, e não vem.
 -/
+
+@[expose] public section
 
 namespace Piracional
 

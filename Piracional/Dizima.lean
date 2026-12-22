@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Real.OfDigits
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Analysis.Real.OfDigits
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Dízimas periódicas são exatamente os números racionais
@@ -10,6 +12,8 @@ import Mathlib.Tactic.LinearCombination
 Uma dízima periódica é um número cujas casas, a partir de alguma posição `N`, se repetem
 com algum período `p > 0`. Não há limite nenhum para o tamanho de `N` ou de `p`.
 -/
+
+@[expose] public section
 
 namespace Piracional
 
@@ -71,10 +75,9 @@ theorem racional_de_repete {a : ℕ → Fin 10} {N p : ℕ} (h : RepeteDesde a N
 theorem racional_de_dizima {x : ℝ} (h : EhDizimaPeriodica x) : ∃ q : ℚ, (q : ℝ) = x := by
   obtain ⟨N, p, h⟩ := h
   obtain ⟨q, hq⟩ := racional_de_repete h
-  refine ⟨(⌊x⌋ : ℚ) + q, ?_⟩
-  rw [← parte_inteira_add_casas x, ← hq]
-  push_cast
-  simp
+  have hx := parte_inteira_add_casas x
+  rw [← hq] at hx
+  exact ⟨(⌊x⌋ : ℚ) + q, by push_cast; exact hx⟩
 
 /-- Se `x * 10 ^ (m + 1)` e `x * 10 ^ (n + 1)` diferem por um múltiplo inteiro de 10
 (usando só a parte fracionária de `x`), as casas `m` e `n` de `x` são iguais. -/
@@ -109,7 +112,7 @@ então algum resto se repete e, dali em diante, tudo se repete. -/
 theorem dizima_de_racional (q : ℚ) : EhDizimaPeriodica (q : ℝ) := by
   -- restos da divisão longa: `10 ^ i * num` módulo `den`
   let r : ℕ → ZMod q.den := fun i ↦ (10 : ZMod q.den) ^ i * (q.num : ZMod q.den)
-  haveI : NeZero q.den := ⟨q.den_nz⟩
+  have : NeZero q.den := ⟨q.den_nz⟩
   obtain ⟨i, j, hij, hr⟩ : ∃ i j, i < j ∧ r i = r j := by
     obtain ⟨i, j, hne, h⟩ := Finite.exists_ne_map_eq_of_infinite r
     rcases lt_or_gt_of_ne hne with h' | h'
